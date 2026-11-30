@@ -184,6 +184,96 @@
             pointer-events: none;
         }
 
+        /* --- Professional Developer Profile Card --- */
+        .profile-card {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            background: var(--ink);
+            border: 4px solid var(--ink);
+            padding: 12px;
+            box-shadow: 14px 14px 0 rgba(17, 17, 17, 0.18);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .profile-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            opacity: 0.36;
+            background-image: radial-gradient(var(--accent-tape) 1px, transparent 1px);
+            background-size: 10px 10px;
+        }
+        .profile-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 20px 20px 0 rgba(192, 57, 43, 0.28);
+        }
+        .profile-photo {
+            display: block;
+            width: 100%;
+            height: clamp(420px, 58vw, 620px);
+            object-fit: cover;
+            object-position: center 28%;
+            border: 2px solid var(--bg-paper);
+            filter: grayscale(100%) contrast(1.08);
+            transition: transform 0.5s ease, filter 0.5s ease;
+        }
+        .profile-card:hover .profile-photo {
+            transform: scale(1.025);
+            filter: grayscale(55%) contrast(1.04);
+        }
+        .profile-role {
+            position: absolute;
+            right: 0;
+            bottom: 26px;
+            left: 26px;
+            background: rgba(17, 17, 17, 0.94);
+            color: var(--bg-paper);
+            border-left: 5px solid var(--accent-red);
+            padding: 14px 16px;
+            box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.35);
+        }
+        .profile-role span {
+            display: block;
+            font-family: var(--font-sub);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--accent-tape);
+        }
+        .profile-role strong {
+            display: block;
+            margin-top: 2px;
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            letter-spacing: 0.04em;
+        }
+        .profile-status {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--bg-paper);
+            color: var(--ink);
+            padding: 7px 10px;
+            font-family: var(--font-sub);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+        }
+        .profile-status::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #2e9e50;
+            box-shadow: 0 0 0 3px rgba(46, 158, 80, 0.2);
+        }
+
         /* --- Browser Mockup for Previews --- */
         .browser-mockup {
             border: 3px solid var(--ink);
@@ -406,13 +496,14 @@
         <section id="about" class="py-12">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
                 <!-- Image Collage -->
-                <div class="md:col-span-5 relative rotate-random p-2 md:p-4">
-                    <div class="masking-tape tape-center"></div>
-                    <div class="halftone-wrapper w-full">
-                        <img src="aniketpatel.jpg" alt="Aniket Patel" loading="lazy" class="halftone-img w-full h-auto bg-white p-2 shadow-xl" onerror="this.onerror=null; this.src='https://placehold.co/600x800/eaddcf/111111?text=ANIKET+PATEL';">
-                    </div>
-                    <div class="absolute bottom-4 left-4 bg-ink text-white px-2 py-1 font-mono text-[10px] md:text-xs transform -rotate-2">
-                        PROFILE ID: 01
+                <div class="md:col-span-5 relative">
+                    <div class="profile-card">
+                        <img src="aniketpatel.jpg" alt="Aniket Patel, Java software developer" loading="lazy" class="profile-photo" onerror="this.onerror=null; this.src='https://placehold.co/600x800/eaddcf/111111?text=ANIKET+PATEL';">
+                        <div class="profile-status">Available for opportunities</div>
+                        <div class="profile-role">
+                            <span>Profile / 01</span>
+                            <strong>Java Software Developer</strong>
+                        </div>
                     </div>
                 </div>
 
