@@ -502,24 +502,27 @@
         .featured-release-card:hover { transform: translate(-4px, -4px); background: #d9f52e; }
         #achievements .group:hover { background-color: transparent !important; color: #eaddcf !important; }
         #achievements .group:hover .group-hover\\:border-ink { border-color: #eaddcf !important; }
+        #contact .btn-retro { background: #d9f52e; color: var(--ink); }
+        #contact .btn-retro:hover { color: var(--ink); box-shadow: 6px 6px 0 var(--accent-red); }
         /* --- Hero System Atmosphere --- */
         .hero-stage { isolation: isolate; overflow: hidden; }
+        .nav-link, .mobile-nav-link { font-family: var(--font-sub); font-weight: 700; letter-spacing: 0.06em; }
         .hero-ambient { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
         .hero-ambient::before {
             content: ""; position: absolute; top: 4%; right: -18%; width: min(58vw, 680px); aspect-ratio: 1;
             border: 1px solid rgba(17,17,17,0.14); border-radius: 50%;
             background: radial-gradient(circle at 33% 28%, rgba(255,255,255,0.86) 0 3%, rgba(202,218,195,0.62) 17%, rgba(126,153,113,0.42) 48%, rgba(126,153,113,0.10) 69%, transparent 70%);
-            box-shadow: inset -28px -32px 50px rgba(17,17,17,0.12), 0 30px 70px rgba(17,17,17,0.08);
+            box-shadow: inset -28px -32px 50px rgba(17,17,17,0.12), 0 30px 70px rgba(17,17,17,0.08); animation: hero-orb-drift 16s ease-in-out infinite;
         }
         .hero-ambient::after {
             content: ""; position: absolute; right: 7%; top: 7%; width: min(45vw, 500px); aspect-ratio: 1;
             border: 1px solid rgba(17,17,17,0.17); border-radius: 50%;
-            background: repeating-radial-gradient(circle, transparent 0 30px, rgba(17,17,17,0.09) 31px 32px); transform: rotate(-18deg);
+            background: repeating-radial-gradient(circle, transparent 0 30px, rgba(17,17,17,0.09) 31px 32px); animation: hero-rings-turn 34s linear infinite;
         }
         .hero-gridframe {
             position: absolute; right: 4%; top: 11%; width: min(44vw, 510px); height: 70%; border: 1px solid rgba(17,17,17,0.13);
             background-image: linear-gradient(rgba(17,17,17,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(17,17,17,0.05) 1px, transparent 1px);
-            background-size: 25px 25px; transform: rotate(3deg);
+            background-size: 25px 25px; transform: rotate(3deg); animation: hero-grid-drift 22s ease-in-out infinite;
         }
         .hero-meta-line {
             position: absolute; right: 4%; z-index: 1; color: rgba(17,17,17,0.62); font-family: var(--font-sub);
@@ -530,10 +533,14 @@
         .hero-active-build {
             position: absolute; right: 7%; bottom: 10%; z-index: 1; width: min(30vw, 300px); padding: 12px 14px;
             border: 2px solid var(--ink); background: rgba(248,244,238,0.82); box-shadow: 6px 6px 0 rgba(17,17,17,0.15);
-            font-family: var(--font-sub); backdrop-filter: blur(8px); transform: rotate(-2deg);
+            font-family: var(--font-sub); backdrop-filter: blur(8px); transform: rotate(-2deg); animation: hero-card-float 10s ease-in-out infinite;
         }
         .hero-active-build span { display: block; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; }
         .hero-active-build strong { display: block; margin-top: 5px; font-family: var(--font-display); font-size: 1.3rem; line-height: 0.95; }
+        @keyframes hero-orb-drift { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(-22px, 16px, 0) scale(1.035); } }
+        @keyframes hero-rings-turn { from { transform: rotate(-18deg); } to { transform: rotate(342deg); } }
+        @keyframes hero-grid-drift { 0%, 100% { transform: rotate(3deg) translateY(0); } 50% { transform: rotate(1deg) translateY(-10px); } }
+        @keyframes hero-card-float { 0%, 100% { transform: rotate(-2deg) translateY(0); } 50% { transform: rotate(-1deg) translateY(-8px); } }
         .hero-vertical-note {
             position: absolute; right: 12px; bottom: 7%; color: rgba(17,17,17,0.30); font-family: var(--font-sub);
             font-size: 0.64rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; writing-mode: vertical-rl; transform: rotate(180deg);
@@ -545,7 +552,7 @@
         }
         @media (max-width: 1023px) { .edge-signature { display: none; } }
         @media (prefers-reduced-motion: reduce) {
-            .glass-orb, .glass-orb::before, .glass-orb::after, .orbit-chip { animation: none; }
+            .glass-orb, .glass-orb::before, .glass-orb::after, .orbit-chip, .hero-ambient::before, .hero-ambient::after, .hero-gridframe, .hero-active-build { animation: none; }
         }
 
         /* --- Browser Mockup for Previews --- */
@@ -1387,15 +1394,15 @@
         </section>
 
         <!-- Contact -->
-        <section id="contact" class="py-16 md:py-24 text-center">
-            <div class="max-w-3xl mx-auto border-dashed p-6 md:p-8">
+        <section id="contact" class="bg-ink text-[#eaddcf] py-16 md:py-24 text-center border-t-8 border-accent-red">
+            <div class="max-w-3xl mx-auto border-2 border-dashed border-[#eaddcf]/70 p-6 md:p-8">
                 <h2 class="text-5xl md:text-6xl font-display mb-4 md:mb-6">GET IN TOUCH</h2>
                 <p class="font-mono text-sm md:text-lg mb-6 md:mb-8 max-w-xl mx-auto px-4">
                     I am actively seeking new opportunities. Feel free to reach out to discuss how I can contribute to your engineering team.
                     <br><br>
-                    <span class="bg-yellow-200 px-1 md:px-2 text-ink font-bold">Email:</span> <a href="mailto:aniketpatel4p@gmail.com" class="font-bold hover:text-accent-red underline decoration-2 underline-offset-4 transition break-all">aniketpatel4p@gmail.com</a>
+                    <span class="bg-yellow-200 px-1 md:px-2 text-ink font-bold">Email:</span> <a href="mailto:aniketpatel4p@gmail.com" class="font-bold hover:text-[#d9f52e] underline decoration-2 underline-offset-4 transition break-all">aniketpatel4p@gmail.com</a>
                     <br>
-                    <span class="bg-yellow-200 px-1 md:px-2 text-ink font-bold mt-2 inline-block">Phone:</span> <a href="tel:+919759883087" class="font-bold hover:text-accent-red underline decoration-2 underline-offset-4 transition break-all">+91-9759883087</a>
+                    <span class="bg-yellow-200 px-1 md:px-2 text-ink font-bold mt-2 inline-block">Phone:</span> <a href="tel:+919759883087" class="font-bold hover:text-[#d9f52e] underline decoration-2 underline-offset-4 transition break-all">+91-9759883087</a>
                 </p>
                 <div class="inline-block relative w-full sm:w-auto px-4 sm:px-0">
                     <div class="masking-tape hidden md:block" style="top: -20px; right: -20px; width: 60px; transform: rotate(45deg);"></div>
@@ -1408,7 +1415,7 @@
 
     </main>
 
-    <footer class="bg-ink text-[#eaddcf] py-10 md:py-12 text-center border-t-8 border-accent-red">
+    <footer class="bg-ink text-[#eaddcf] py-10 md:py-12 text-center">
         <div class="container mx-auto px-4">
             <div class="flex justify-center gap-6 md:gap-8 mb-6">
                 <a href="mailto:aniketpatel4p@gmail.com" class="hover:text-accent-red transition-transform hover:scale-110" aria-label="Email"><i data-feather="mail"></i></a>
