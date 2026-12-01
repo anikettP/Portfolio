@@ -439,7 +439,11 @@
         .book-card--outliers { background: #693a23; }
         .book-card--sapiens { background: #aa1f18; }
         .book-card--negotiate { background: #21536c; }
-        .book-card--chetan { background: #5a2e65; }
+        .book-card--chetan {
+            background-color: #5a2e65;
+            background-image: linear-gradient(135deg, rgba(255,255,255,0.10) 25%, transparent 25%), linear-gradient(45deg, rgba(255,255,255,0.08) 25%, transparent 25%);
+            background-size: 24px 24px;
+        }
         .book-label {
             position: absolute;
             z-index: 4;
@@ -470,27 +474,6 @@
             letter-spacing: 0.08em;
             text-transform: uppercase;
         }
-        .bubble {
-            position: absolute;
-            z-index: 2;
-            border: 1px solid rgba(255,255,255,0.84);
-            border-radius: 50%;
-            background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.94), rgba(255,255,255,0.14) 34%, rgba(255,255,255,0.04) 60%);
-            box-shadow: inset -7px -9px 16px rgba(0,0,0,0.18), 3px 7px 13px rgba(0,0,0,0.17);
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 180ms ease;
-        }
-        .bubble-a { width: 53px; height: 53px; left: 15%; top: 18%; }
-        .bubble-b { width: 29px; height: 29px; right: 13%; top: 37%; }
-        .bubble-c { width: 17px; height: 17px; left: 40%; top: 10%; }
-        .book-card:hover .bubble, .book-card:focus-within .bubble { opacity: 1; animation: bubble-rise 2.4s ease-in-out infinite; }
-        .book-card:hover .bubble-b { animation-delay: -0.65s; }
-        .book-card:hover .bubble-c { animation-delay: -1.3s; }
-        @keyframes bubble-rise {
-            0%, 100% { transform: translateY(7px) scale(0.9); }
-            50% { transform: translateY(-15px) scale(1.07); }
-        }
         .shelf-tip {
             position: relative;
             z-index: 2;
@@ -503,9 +486,25 @@
             letter-spacing: 0.12em;
             text-transform: uppercase;
         }
+        .featured-releases {
+            border: 3px solid var(--ink);
+            background: #f8f4ee;
+            box-shadow: 8px 8px 0 rgba(17,17,17,0.14);
+        }
+        .featured-release-card {
+            display: block;
+            min-height: 100%;
+            padding: 1rem;
+            border: 2px solid var(--ink);
+            background: var(--bg-paper);
+            transition: transform 180ms ease, background-color 180ms ease;
+        }
+        .featured-release-card:hover { transform: translate(-4px, -4px); background: #d9f52e; }
+        #achievements .group:hover { background-color: transparent !important; color: #eaddcf !important; }
+        #achievements .group:hover .group-hover\\:border-ink { border-color: #eaddcf !important; }
         @media (max-width: 1023px) { .edge-signature { display: none; } }
         @media (prefers-reduced-motion: reduce) {
-            .glass-orb, .glass-orb::before, .glass-orb::after, .orbit-chip, .book-card:hover .bubble { animation: none; }
+            .glass-orb, .glass-orb::before, .glass-orb::after, .orbit-chip { animation: none; }
         }
 
         /* --- Browser Mockup for Previews --- */
@@ -684,7 +683,7 @@
     <main class="container mx-auto px-4 md:px-6 pt-28 md:pt-32 pb-20 relative z-10">
         
         <!-- Hero Section -->
-        <section id="home" class="min-h-[75vh] flex flex-col justify-center relative py-10">
+        <section id="home" class="min-h-[64vh] flex flex-col justify-center relative py-6 md:py-8">
             
             <!-- Floating Sticker -->
             <div class="badge-sticker top-10 right-4 md:top-20 md:right-32 animate-bounce text-sm">
@@ -720,6 +719,24 @@
                             <a href="https://leetcode.com/u/aniketpatel_23/" target="_blank" rel="noopener noreferrer" class="border-2 border-ink px-2 py-1 hover:bg-ink hover:text-[#eaddcf] transition flex items-center gap-1"><i data-feather="code" class="w-3 h-3 md:w-4 md:h-4"></i> LeetCode</a>
                             <a href="https://github.com/anikettP" target="_blank" rel="noopener noreferrer" class="border-2 border-ink px-2 py-1 hover:bg-ink hover:text-[#eaddcf] transition flex items-center gap-1"><i data-feather="github" class="w-3 h-3 md:w-4 md:h-4"></i> GitHub</a>
                         </div>
+                    </div>
+                </div>
+                <div class="featured-releases mt-8 md:mt-10 p-4 md:p-5">
+                    <div class="flex items-center justify-between gap-4 mb-4 border-b-2 border-dashed border-ink pb-3">
+                        <h2 class="text-2xl md:text-3xl font-display">FEATURED RELEASES</h2>
+                        <span class="font-sub text-[10px] md:text-xs font-bold tracking-widest uppercase">Chrome extensions</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <a href="https://github.com/anikettP/ContextBridge" target="_blank" rel="noopener noreferrer" class="featured-release-card">
+                            <span class="font-sub text-[10px] font-bold tracking-widest text-accent-red">01 / CONTEXTBRIDGE</span>
+                            <strong class="block font-display text-2xl leading-none mt-2">AI CONTEXT<br>TRANSFER</strong>
+                            <span class="block font-mono text-xs mt-3">Portable, privacy-first context across AI tools. View source →</span>
+                        </a>
+                        <a href="https://github.com/anikettP/docify_provcay-policy" target="_blank" rel="noopener noreferrer" class="featured-release-card">
+                            <span class="font-sub text-[10px] font-bold tracking-widest text-accent-red">02 / DOCIFY</span>
+                            <strong class="block font-display text-2xl leading-none mt-2">AI DOCUMENT<br>WORKFLOWS</strong>
+                            <span class="block font-mono text-xs mt-3">Document generation extension. Open support & privacy page →</span>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -765,19 +782,19 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 font-mono text-xs md:text-sm">
                             <div>
                                 <strong class="block uppercase border-b border-ink mb-1">Core Languages</strong>
-                                Java, JavaScript, TypeScript, Python, C, C++, SQL
+                                Java, JavaScript, TypeScript, SQL, C/C++
                             </div>
                             <div>
                                 <strong class="block uppercase border-b border-ink mb-1">Backend & Frameworks</strong>
-                                Spring Boot, Spring MVC, Microservices, REST APIs, JPA/Hibernate
+                                Spring Boot, Spring MVC, Spring Security, REST APIs, JPA/Hibernate, JUnit
                             </div>
                             <div>
                                 <strong class="block uppercase border-b border-ink mb-1">DevOps & Tools</strong>
-                                Git, CI/CD, Docker, Linux, Nginx, Maven, Postman
+                                Git, SVN, GitHub Actions, Docker, Linux, Nginx, Maven, Postman, Swagger
                             </div>
                             <div>
                                 <strong class="block uppercase border-b border-ink mb-1">Data & Integrations</strong>
-                                PostgreSQL, MySQL, MongoDB, React, JSP, Thymeleaf, OAuth 2.0
+                                PostgreSQL, MySQL, MongoDB, SQL optimization, React, JSP, Thymeleaf, AJAX, Razorpay, Google OAuth 2.0, Gemini API
                             </div>
                         </div>
                     </div>
@@ -1318,7 +1335,7 @@
                 <article class="book-card book-card--chetan" tabindex="0"><img src="https://covers.openlibrary.org/b/isbn/9789391165041-L.jpg" alt="India Positive by Chetan Bhagat book cover" loading="lazy" onerror="this.style.display='none'"><span class="book-label">Chetan Bhagat</span><span class="bubble bubble-a"></span><span class="bubble bubble-b"></span><div class="book-copy"><h3>India Positive</h3><p>Ideas · Progress</p></div></article>
                 <article class="book-card book-card--chetan" tabindex="0"><img src="https://covers.openlibrary.org/b/isbn/9781542097830-L.jpg" alt="11 Rules for Life by Chetan Bhagat book cover" loading="lazy" onerror="this.style.display='none'"><span class="book-label">Chetan Bhagat</span><span class="bubble bubble-a"></span><span class="bubble bubble-b"></span><div class="book-copy"><h3>11 Rules for Life</h3><p>Practical lessons</p></div></article>
             </div>
-            <p class="shelf-tip">← Drag or scroll the shelf · hover any book to release the bubbles →</p>
+            <p class="shelf-tip">← Drag or scroll the shelf to explore the reading list →</p>
         </section>
 
         <!-- Contact -->
@@ -1359,6 +1376,23 @@
     </footer>
     
     <script>
+        // Use bundled cover art and replace unavailable ISBN artwork with a local fallback.
+        const coverFiles = [
+            'almanack.jpg', 'steal-like-an-artist.jpg', 'outliers.jpg', 'sapiens.jpg', 'never-split-the-difference.jpg',
+            'five-point-someone.jpg', 'one-night-call-center.jpg', 'three-mistakes.jpg', 'two-states.jpg', 'revolution-2020.jpg',
+            'young-india.jpg', 'half-girlfriend.jpg', 'making-india-awesome.jpg', 'one-indian-girl.jpg', 'four-hundred-days.jpg',
+            'india-positive.jpg', 'eleven-rules.jpg'
+        ];
+        const fallbackCover = 'assets/book-covers/book-cover-fallback.svg';
+        document.querySelectorAll('.book-card img').forEach((image, index) => {
+            const useFallback = () => { image.src = fallbackCover; };
+            image.onload = () => {
+                if (image.naturalWidth <= 1 || image.naturalHeight <= 1) useFallback();
+            };
+            image.onerror = useFallback;
+            image.src = `assets/book-covers/${coverFiles[index]}`;
+        });
+
         // Init Feather Icons
         feather.replace();
 
