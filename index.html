@@ -349,9 +349,163 @@
             0%, 100% { transform: translateY(0) rotate(-2deg); }
             50% { transform: translateY(-9px) rotate(2deg); }
         }
+
+        /* --- Reading Shelf --- */
+        .reading-section {
+            position: relative;
+            overflow: hidden;
+            background: #b8c7b7;
+            border-top: 3px solid var(--ink);
+            border-bottom: 3px solid var(--ink);
+        }
+        .reading-section::before {
+            content: "READ / THINK / BUILD";
+            position: absolute;
+            top: 22px;
+            right: -24px;
+            color: rgba(17,17,17,0.10);
+            font-family: var(--font-display);
+            font-size: clamp(3.5rem, 12vw, 9rem);
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+        .shelf-intro { position: relative; z-index: 2; }
+        .shelf-note {
+            display: inline-block;
+            transform: rotate(-2deg);
+            border: 2px solid var(--ink);
+            background: var(--accent-tape);
+            box-shadow: 5px 5px 0 rgba(17,17,17,0.2);
+        }
+        .book-rail {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            gap: 1.25rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 1.4rem max(1.5rem, calc((100vw - 1120px) / 2)) 2.75rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--ink) transparent;
+        }
+        .book-rail::after {
+            content: "";
+            position: absolute;
+            bottom: 14px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: var(--ink);
+            box-shadow: 0 8px 0 #774a2d;
+            pointer-events: none;
+        }
+        .book-card {
+            position: relative;
+            flex: 0 0 184px;
+            min-height: 335px;
+            overflow: hidden;
+            scroll-snap-align: start;
+            border: 3px solid var(--ink);
+            background: #202020;
+            box-shadow: 8px 8px 0 rgba(17,17,17,0.27);
+            color: white;
+            transition: transform 240ms ease, box-shadow 240ms ease;
+            isolation: isolate;
+        }
+        .book-card:hover, .book-card:focus-within {
+            transform: translateY(-14px) rotate(-1.5deg);
+            box-shadow: 13px 16px 0 rgba(17,17,17,0.26);
+        }
+        .book-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+            opacity: 0.88;
+            transition: transform 350ms ease, opacity 350ms ease;
+        }
+        .book-card:hover img { transform: scale(1.08); opacity: 0.45; }
+        .book-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(180deg, transparent 24%, rgba(0,0,0,0.18) 45%, rgba(0,0,0,0.94) 100%);
+        }
+        .book-card--naval { background: #2c563e; }
+        .book-card--artist { background: #e26b31; }
+        .book-card--outliers { background: #693a23; }
+        .book-card--sapiens { background: #aa1f18; }
+        .book-card--negotiate { background: #21536c; }
+        .book-card--chetan { background: #5a2e65; }
+        .book-label {
+            position: absolute;
+            z-index: 4;
+            right: 9px;
+            top: 9px;
+            padding: 3px 6px;
+            border: 1px solid var(--ink);
+            background: var(--accent-tape);
+            color: var(--ink);
+            font-family: var(--font-sub);
+            font-size: 0.58rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+        }
+        .book-copy {
+            position: absolute;
+            z-index: 3;
+            bottom: 0;
+            width: 100%;
+            padding: 1.15rem 1rem;
+        }
+        .book-copy h3 { font-size: 1.55rem; line-height: 0.95; }
+        .book-copy p {
+            margin-top: 0.45rem;
+            font-family: var(--font-sub);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .bubble {
+            position: absolute;
+            z-index: 2;
+            border: 1px solid rgba(255,255,255,0.84);
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.94), rgba(255,255,255,0.14) 34%, rgba(255,255,255,0.04) 60%);
+            box-shadow: inset -7px -9px 16px rgba(0,0,0,0.18), 3px 7px 13px rgba(0,0,0,0.17);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 180ms ease;
+        }
+        .bubble-a { width: 53px; height: 53px; left: 15%; top: 18%; }
+        .bubble-b { width: 29px; height: 29px; right: 13%; top: 37%; }
+        .bubble-c { width: 17px; height: 17px; left: 40%; top: 10%; }
+        .book-card:hover .bubble, .book-card:focus-within .bubble { opacity: 1; animation: bubble-rise 2.4s ease-in-out infinite; }
+        .book-card:hover .bubble-b { animation-delay: -0.65s; }
+        .book-card:hover .bubble-c { animation-delay: -1.3s; }
+        @keyframes bubble-rise {
+            0%, 100% { transform: translateY(7px) scale(0.9); }
+            50% { transform: translateY(-15px) scale(1.07); }
+        }
+        .shelf-tip {
+            position: relative;
+            z-index: 2;
+            margin: 0 auto;
+            max-width: 1120px;
+            padding: 0 1.5rem 1.5rem;
+            font-family: var(--font-sub);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
         @media (max-width: 1023px) { .edge-signature { display: none; } }
         @media (prefers-reduced-motion: reduce) {
-            .glass-orb, .glass-orb::before, .glass-orb::after, .orbit-chip { animation: none; }
+            .glass-orb, .glass-orb::before, .glass-orb::after, .orbit-chip, .book-card:hover .bubble { animation: none; }
         }
 
         /* --- Browser Mockup for Previews --- */
@@ -1111,6 +1265,60 @@
 
                 </div>
             </div>
+        </section>
+
+        <!-- Reading Shelf -->
+        <section id="reading" class="reading-section py-14 md:py-20">
+            <div class="shelf-intro max-w-6xl mx-auto px-6 md:px-8 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+                <div>
+                    <div class="ribbon-container"><div class="ribbon"><span class="ribbon-content">BEYOND THE CODE</span></div></div>
+                    <h2 class="text-5xl md:text-7xl leading-none">A READER'S SHELF</h2>
+                    <p class="font-mono text-sm md:text-base mt-4 max-w-xl">Ideas on leverage, creativity, negotiation, history, and the stories that keep curiosity active.</p>
+                </div>
+                <p class="shelf-note px-4 py-2 font-sub font-bold text-xs uppercase tracking-widest">Reading is part of the build.</p>
+            </div>
+
+            <div class="book-rail" aria-label="Books read by Aniket Patel. Scroll horizontally to explore.">
+                <article class="book-card book-card--naval" tabindex="0">
+                    <img src="https://covers.openlibrary.org/b/isbn/9789354893899-L.jpg" alt="The Almanack of Naval Ravikant book cover" loading="lazy" onerror="this.style.display='none'">
+                    <span class="book-label">Leverage</span><span class="bubble bubble-a"></span><span class="bubble bubble-b"></span><span class="bubble bubble-c"></span>
+                    <div class="book-copy"><h3>The Almanack of Naval Ravikant</h3><p>Wealth · Judgment · Happiness</p></div>
+                </article>
+                <article class="book-card book-card--artist" tabindex="0">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780761169253-L.jpg" alt="Steal Like an Artist book cover" loading="lazy" onerror="this.style.display='none'">
+                    <span class="book-label">Creativity</span><span class="bubble bubble-a"></span><span class="bubble bubble-b"></span><span class="bubble bubble-c"></span>
+                    <div class="book-copy"><h3>Steal Like an Artist</h3><p>Make · Remix · Share</p></div>
+                </article>
+                <article class="book-card book-card--outliers" tabindex="0">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780316017930-L.jpg" alt="Outliers book cover" loading="lazy" onerror="this.style.display='none'">
+                    <span class="book-label">Mastery</span><span class="bubble bubble-a"></span><span class="bubble bubble-b"></span><span class="bubble bubble-c"></span>
+                    <div class="book-copy"><h3>Outliers</h3><p>Opportunity · Practice · Context</p></div>
+                </article>
+                <article class="book-card book-card--sapiens" tabindex="0">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780062316097-L.jpg" alt="Sapiens book cover" loading="lazy" onerror="this.style.display='none'">
+                    <span class="book-label">History</span><span class="bubble bubble-a"></span><span class="bubble bubble-b"></span><span class="bubble bubble-c"></span>
+                    <div class="book-copy"><h3>Sapiens</h3><p>Humans · Stories · Systems</p></div>
+                </article>
+                <article class="book-card book-card--negotiate" tabindex="0">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780062407801-L.jpg" alt="Never Split the Difference book cover" loading="lazy" onerror="this.style.display='none'">
+                    <span class="book-label">Negotiation</span><span class="bubble bubble-a"></span><span class="bubble bubble-b"></span><span class="bubble bubble-c"></span>
+                    <div class="book-copy"><h3>Never Split the Difference</h3><p>Empathy · Clarity · Outcomes</p></div>
+                </article>
+
+                <article class="book-card book-card--chetan" tabindex="0"><img src="https://covers.openlibrary.org/b/isbn/9788129135727-L.jpg" alt="Five Point Someone by Chetan Bhagat book cover" loading="lazy" onerror="this.style.display='none'"><span class="book-label">Chetan Bhagat</span><span class="bubble bubble-a"></span><span class="bubble bubble-b"></span><div class="book-copy"><h3>Five Point Someone</h3><p>Campus story</p></div></article>
+                <article class="book-card book-card--chetan" tabindex="0"><img src="https://covers.openlibrary.org/b/isbn/9788129135765-L.jpg" alt="One Night at the Call Center by Chetan Bhagat book cover" loading="lazy" onerror="this.style.display='none'"><span class="book-label">Chetan Bhagat</span><span class="bubble bubble-a"></span><span class="bubble bubble-b"></span><div class="book-copy"><h3>One Night @ the Call Center</h3><p>Workplace story</p></div></article>
+                <article class="book-card book-card--chetan" tabindex="0"><img src="https://covers.openlibrary.org/b/isbn/9788129135512-L.jpg" alt="The 3 Mistakes of My Life by Chetan Bhagat book cover" loading="lazy" onerror="this.style.display='none'"><span class="book-label">Chetan Bhagat</span><span class="bubble bubble-a"></span><span class="bubble bubble-b"></span><div class="book-copy"><h3>The 3 Mistakes of My Life</h3><p>Friendship · Ambition</p></div></article>
+                <article class="book-card book-card--chetan" tabindex="0"><img src="https://covers.openlibrary.org/b/isbn/9788129135529-L.jpg" alt="2 States by Chetan Bhagat book cover" loading="lazy" onerror="this.style.display='none'"><span class="book-label">Chetan Bhagat</span><span class="bubble bubble-a"></span><span class="bubble bubble-b"></span><div class="book-copy"><h3>2 States</h3><p>Love · Family</p></div></article>
+                <article class="book-card book-card--chetan" tabindex="0"><img src="https://covers.openlibrary.org/b/isbn/9788129135536-L.jpg" alt="Revolution 2020 by Chetan Bhagat book cover" loading="lazy" onerror="this.style.display='none'"><span class="book-label">Chetan Bhagat</span><span class="bubble bubble-a"></span><span class="bubble bubble-b"></span><div class="book-copy"><h3>Revolution 2020</h3><p>Love · Corruption · Ambition</p></div></article>
+                <article class="book-card book-card--chetan" tabindex="0"><img src="https://covers.openlibrary.org/b/isbn/9788129135543-L.jpg" alt="What Young India Wants by Chetan Bhagat book cover" loading="lazy" onerror="this.style.display='none'"><span class="book-label">Chetan Bhagat</span><span class="bubble bubble-a"></span><span class="bubble bubble-b"></span><div class="book-copy"><h3>What Young India Wants</h3><p>Essays · Society</p></div></article>
+                <article class="book-card book-card--chetan" tabindex="0"><img src="https://covers.openlibrary.org/b/isbn/9788129135550-L.jpg" alt="Half Girlfriend by Chetan Bhagat book cover" loading="lazy" onerror="this.style.display='none'"><span class="book-label">Chetan Bhagat</span><span class="bubble bubble-a"></span><span class="bubble bubble-b"></span><div class="book-copy"><h3>Half Girlfriend</h3><p>Love story</p></div></article>
+                <article class="book-card book-card--chetan" tabindex="0"><img src="https://covers.openlibrary.org/b/isbn/9788129135567-L.jpg" alt="Making India Awesome by Chetan Bhagat book cover" loading="lazy" onerror="this.style.display='none'"><span class="book-label">Chetan Bhagat</span><span class="bubble bubble-a"></span><span class="bubble bubble-b"></span><div class="book-copy"><h3>Making India Awesome</h3><p>Essays · Change</p></div></article>
+                <article class="book-card book-card--chetan" tabindex="0"><img src="https://covers.openlibrary.org/b/isbn/9788129135673-L.jpg" alt="One Indian Girl by Chetan Bhagat book cover" loading="lazy" onerror="this.style.display='none'"><span class="book-label">Chetan Bhagat</span><span class="bubble bubble-a"></span><span class="bubble bubble-b"></span><div class="book-copy"><h3>One Indian Girl</h3><p>Independence · Choice</p></div></article>
+                <article class="book-card book-card--chetan" tabindex="0"><img src="https://covers.openlibrary.org/b/isbn/9781542094075-L.jpg" alt="400 Days by Chetan Bhagat book cover" loading="lazy" onerror="this.style.display='none'"><span class="book-label">Chetan Bhagat</span><span class="bubble bubble-a"></span><span class="bubble bubble-b"></span><div class="book-copy"><h3>400 Days</h3><p>Mystery · Investigation</p></div></article>
+                <article class="book-card book-card--chetan" tabindex="0"><img src="https://covers.openlibrary.org/b/isbn/9789391165041-L.jpg" alt="India Positive by Chetan Bhagat book cover" loading="lazy" onerror="this.style.display='none'"><span class="book-label">Chetan Bhagat</span><span class="bubble bubble-a"></span><span class="bubble bubble-b"></span><div class="book-copy"><h3>India Positive</h3><p>Ideas · Progress</p></div></article>
+                <article class="book-card book-card--chetan" tabindex="0"><img src="https://covers.openlibrary.org/b/isbn/9781542097830-L.jpg" alt="11 Rules for Life by Chetan Bhagat book cover" loading="lazy" onerror="this.style.display='none'"><span class="book-label">Chetan Bhagat</span><span class="bubble bubble-a"></span><span class="bubble bubble-b"></span><div class="book-copy"><h3>11 Rules for Life</h3><p>Practical lessons</p></div></article>
+            </div>
+            <p class="shelf-tip">← Drag or scroll the shelf · hover any book to release the bubbles →</p>
         </section>
 
         <!-- Contact -->
