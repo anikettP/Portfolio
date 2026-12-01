@@ -12,7 +12,7 @@
     <meta property="og:description" content="Production Java, Spring Boot, PostgreSQL, and full-stack web applications.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://aniketportfoliov81.vercel.app/">
-    <meta property="og:image" content="https://aniketportfoliov81.vercel.app/aniketpatel.jpg">
+    <meta property="og:image" content="https://aniketportfoliov81.vercel.app/digital-heroes-print-platform.png">
     <meta name="twitter:card" content="summary_large_image">
     <title>Aniket Patel | Java Software Developer</title>
     <script type="application/ld+json">
@@ -184,94 +184,174 @@
             pointer-events: none;
         }
 
-        /* --- Professional Developer Profile Card --- */
-        .profile-card {
-            position: relative;
-            overflow: hidden;
-            isolation: isolate;
-            background: var(--ink);
-            border: 4px solid var(--ink);
-            padding: 12px;
-            box-shadow: 14px 14px 0 rgba(17, 17, 17, 0.18);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        /* --- Abstract Developer Signal --- */
+        .edge-signature {
+            position: fixed;
+            top: 52%;
+            right: 12px;
+            z-index: 30;
+            color: var(--ink);
+            font-family: var(--font-sub);
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            opacity: 0.28;
+            text-transform: uppercase;
+            transform: rotate(90deg) translateX(50%);
+            transform-origin: right center;
+            pointer-events: none;
         }
-        .profile-card::before {
+        .signal-visual {
+            position: relative;
+            isolation: isolate;
+            min-height: clamp(420px, 58vw, 610px);
+            overflow: hidden;
+            border: 3px solid var(--ink);
+            background:
+                linear-gradient(135deg, rgba(255, 255, 255, 0.65), rgba(234, 221, 207, 0.25)),
+                radial-gradient(var(--ink) 0.8px, transparent 0.8px);
+            background-size: auto, 12px 12px;
+            box-shadow: 14px 14px 0 rgba(17, 17, 17, 0.16);
+        }
+        .signal-visual::before {
             content: "";
             position: absolute;
-            inset: 0;
-            z-index: -1;
-            opacity: 0.36;
-            background-image: radial-gradient(var(--accent-tape) 1px, transparent 1px);
-            background-size: 10px 10px;
+            width: 170px;
+            height: 170px;
+            top: -65px;
+            right: -45px;
+            border-radius: 50%;
+            background: var(--accent-red);
+            filter: blur(26px);
+            opacity: 0.28;
         }
-        .profile-card:hover {
-            transform: translate(-4px, -4px);
-            box-shadow: 20px 20px 0 rgba(192, 57, 43, 0.28);
-        }
-        .profile-photo {
-            display: block;
-            width: 100%;
-            height: clamp(420px, 58vw, 620px);
-            object-fit: cover;
-            object-position: center 28%;
-            border: 2px solid var(--bg-paper);
-            filter: grayscale(100%) contrast(1.08);
-            transition: transform 0.5s ease, filter 0.5s ease;
-        }
-        .profile-card:hover .profile-photo {
-            transform: scale(1.025);
-            filter: grayscale(55%) contrast(1.04);
-        }
-        .profile-role {
+        .signal-visual::after {
+            content: "";
             position: absolute;
-            right: 0;
-            bottom: 26px;
-            left: 26px;
-            background: rgba(17, 17, 17, 0.94);
-            color: var(--bg-paper);
-            border-left: 5px solid var(--accent-red);
-            padding: 14px 16px;
-            box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.35);
+            inset: 22px;
+            border: 1px solid rgba(17, 17, 17, 0.14);
+            pointer-events: none;
         }
-        .profile-role span {
-            display: block;
+        .signal-kicker {
+            position: absolute;
+            top: 36px;
+            left: 36px;
+            z-index: 2;
             font-family: var(--font-sub);
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             font-weight: 700;
             letter-spacing: 0.16em;
             text-transform: uppercase;
-            color: var(--accent-tape);
         }
-        .profile-role strong {
-            display: block;
-            margin-top: 2px;
-            font-family: var(--font-display);
-            font-size: 1.35rem;
-            letter-spacing: 0.04em;
-        }
-        .profile-status {
+        .glass-orb {
             position: absolute;
-            top: 25px;
-            right: 25px;
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            background: var(--bg-paper);
-            color: var(--ink);
-            padding: 7px 10px;
+            top: 50%;
+            left: 50%;
+            z-index: 1;
+            width: min(59vw, 270px);
+            height: min(59vw, 270px);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 31% 27%, rgba(255,255,255,0.96) 0 4%, rgba(255,255,255,0.25) 16%, transparent 34%),
+                radial-gradient(circle at 69% 71%, rgba(192,57,43,0.62), transparent 48%),
+                linear-gradient(145deg, rgba(255,255,255,0.54), rgba(17,17,17,0.13));
+            box-shadow: inset -22px -25px 35px rgba(17,17,17,0.16), inset 18px 16px 26px rgba(255,255,255,0.65), 22px 28px 36px rgba(17,17,17,0.24);
+            backdrop-filter: blur(9px);
+            transform: translate(-50%, -50%);
+            animation: orb-float 7s ease-in-out infinite;
+        }
+        .glass-orb::before,
+        .glass-orb::after {
+            content: "";
+            position: absolute;
+            inset: -18px;
+            border: 1px solid rgba(17,17,17,0.22);
+            border-radius: 50%;
+            border-right-color: transparent;
+            border-bottom-color: transparent;
+            animation: orbit-spin 14s linear infinite;
+        }
+        .glass-orb::after {
+            inset: -37px;
+            border-color: rgba(192,57,43,0.32);
+            border-left-color: transparent;
+            border-top-color: transparent;
+            animation-direction: reverse;
+            animation-duration: 20s;
+        }
+        .orb-code {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            color: rgba(17,17,17,0.78);
+            font-family: var(--font-display);
+            font-size: clamp(2.3rem, 8vw, 4.1rem);
+            letter-spacing: -0.09em;
+            transform: translate(-54%, -56%);
+        }
+        .orbit-chip {
+            position: absolute;
+            z-index: 3;
+            border: 1px solid var(--ink);
+            background: rgba(234, 221, 207, 0.88);
+            box-shadow: 4px 4px 0 rgba(17,17,17,0.14);
+            padding: 6px 9px;
             font-family: var(--font-sub);
             font-size: 0.68rem;
             font-weight: 700;
             letter-spacing: 0.11em;
             text-transform: uppercase;
+            animation: chip-drift 5s ease-in-out infinite;
         }
-        .profile-status::before {
-            content: "";
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #2e9e50;
-            box-shadow: 0 0 0 3px rgba(46, 158, 80, 0.2);
+        .chip-api { top: 27%; left: 12%; }
+        .chip-sql { right: 9%; top: 35%; animation-delay: -1.8s; }
+        .chip-docker { bottom: 18%; left: 16%; animation-delay: -3.1s; }
+        .signal-terminal {
+            position: absolute;
+            right: 28px;
+            bottom: 28px;
+            z-index: 4;
+            width: min(77%, 300px);
+            border: 2px solid var(--ink);
+            background: rgba(17,17,17,0.94);
+            color: var(--bg-paper);
+            padding: 15px 16px;
+            box-shadow: 8px 8px 0 rgba(192,57,43,0.35);
+        }
+        .signal-terminal span {
+            color: var(--accent-tape);
+            font-family: var(--font-sub);
+            font-size: 0.64rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+        }
+        .signal-terminal strong {
+            display: block;
+            margin-top: 5px;
+            font-family: var(--font-display);
+            font-size: clamp(1.45rem, 4vw, 2rem);
+            letter-spacing: 0.02em;
+            line-height: 0.95;
+        }
+        .signal-terminal p {
+            margin-top: 8px;
+            color: rgba(234,221,207,0.7);
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+        }
+        @keyframes orb-float {
+            0%, 100% { transform: translate(-50%, -50%) translateY(-8px); }
+            50% { transform: translate(-50%, -50%) translateY(9px); }
+        }
+        @keyframes orbit-spin { to { transform: rotate(360deg); } }
+        @keyframes chip-drift {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-9px) rotate(2deg); }
+        }
+        @media (max-width: 1023px) { .edge-signature { display: none; } }
+        @media (prefers-reduced-motion: reduce) {
+            .glass-orb, .glass-orb::before, .glass-orb::after, .orbit-chip { animation: none; }
         }
 
         /* --- Browser Mockup for Previews --- */
@@ -407,6 +487,7 @@
     <div class="fixed top-0 left-0 w-full z-50 pointer-events-none">
         <div class="sawtooth-top"></div>
     </div>
+    <div class="edge-signature">Aniket Patel · Java systems · 2026</div>
 
     <!-- Navigation -->
     <header class="fixed top-0 w-full z-40 pt-5 px-4 md:px-6 mix-blend-multiply">
@@ -497,12 +578,16 @@
             <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
                 <!-- Image Collage -->
                 <div class="md:col-span-5 relative">
-                    <div class="profile-card">
-                        <img src="aniketpatel.jpg" alt="Aniket Patel, Java software developer" loading="lazy" class="profile-photo" onerror="this.onerror=null; this.src='https://placehold.co/600x800/eaddcf/111111?text=ANIKET+PATEL';">
-                        <div class="profile-status">Available for opportunities</div>
-                        <div class="profile-role">
-                            <span>Profile / 01</span>
-                            <strong>Java Software Developer</strong>
+                    <div class="signal-visual" role="img" aria-label="Abstract animated visual representing Java backend engineering">
+                        <div class="signal-kicker">System signal / 01</div>
+                        <div class="glass-orb"><span class="orb-code">{ }</span></div>
+                        <div class="orbit-chip chip-api">REST API</div>
+                        <div class="orbit-chip chip-sql">SQL</div>
+                        <div class="orbit-chip chip-docker">Docker</div>
+                        <div class="signal-terminal">
+                            <span>● AVAILABLE FOR OPPORTUNITIES</span>
+                            <strong>BUILD RELIABLE<br>SYSTEMS.</strong>
+                            <p>Java · Spring Boot · PostgreSQL</p>
                         </div>
                     </div>
                 </div>
